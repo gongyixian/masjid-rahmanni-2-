@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>About Us</title>
+    
+</head>
+<body>
+    <header>
+        <h2 class="logo">
+            <img src="image/logo_ninja.PNG" alt="logo" class="logo-icon">
+            Masjid Rahmanni Sunnyside</h2>
+        <nav class="navigation">
+            <a href="index.html"style="--i:1;" >Home</a>
+            <a href="project.html"style="--i:2;" >New Masjid project</a>
+            <a href="about.html"style="--i:3;" class="active">About Us</a>
+            <a href="contact.html"style="--i:4;">Contact</a>
+        </nav>
+    </header>
+<div class="about">
+    <h2>About Us</h2>
+    
+    <p><strong>Masjid Rahmaani Sunnyside</strong> was established to serve as more than just a place of prayer — it is a centre for learning, guidance, and community support.
+
+        Our mission is to nurture faith, knowledge, and good character within our community. Through daily salah, Islamic education, and various community programs, we strive to bring people closer to Allah ﷻ and closer to one another. 
+
+        We follow the path of <strong>Ahlus Sunnah wal Jama’ah</strong> and aim to provide an environment where both young and old can grow spiritually, seek beneficial knowledge, and find peace of heart.
+
+        The masjid also plays an important role in shaping the next generation through our madrassa, where children and youth learn the Qur’an, Salah, and essential Islamic teachings. 
+
+        At Masjid Rahmaani Sunnyside, we believe that a masjid is not only a building but a family — a place where every Muslim feels welcome, supported, and inspired to live by the teachings of Islam.
+    </p>
+    <!-- <img src="image/jyp.1.jpg" alt="masjid" class="about-img"> -->
+
+
+</div>
+<section class="stats-section">
+    
+    <p>Masjid Rahmanni Sunnyside has been serving the community with dedication and commitment. Here are some of our key milestones:</p>
+
+    <div class="stats-container">
+      <div class="stat">
+        <span class="counter" data-target="23">0</span>+
+        <p>Years of Serving the Community</p>
+      </div>
+      <div class="stat">
+        <span class="counter" data-target="1028">0</span>+
+        <p>Jumu'ah Prayers</p>
+      </div>
+      <div class="stat">
+        <span class="counter" data-target="48">0</span>+
+        <p>Eid Salah</p>
+      </div>
+    </div>
+  </section>
+
+  <script src="about-us.js"></script>
+<script>
+
+const counters = document.querySelectorAll('.counter');
+
+counters.forEach(counter => {
+  counter.innerText = '0';
+  const updateCounter = () => {
+    const target = +counter.getAttribute('data-target');
+    const c = +counter.innerText;
+    const increment = target / 200;
+
+    if (c < target) {
+      counter.innerText = `${Math.ceil(c + increment)}`;
+      setTimeout(updateCounter, 10);
+    } else {
+      counter.innerText = target; 
+    }
+  };
+  updateCounter();
+});
+
+</script>
+<style>
+    body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f9f9f9;
+  color: #333;
+}
+
+.stats-section {
+  text-align: center;
+  padding: 50px 20px;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  margin: 30px;
+  border-radius: 12px;
+}
+
+.stats-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.stat .counter {
+  font-size: 40px;
+  color: #c0392b;
+}
+
+</style>
+
+
+
+
+
+
+
+<footer>
+    &copy; 2025 Masjid Rahmaani Sunnyside | <a href="index.html">Back to Home</a>
+</footer>
+    </body>
+</html>

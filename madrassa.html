@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Madrassa</title>
+    
+</head>
+<body>
+    <header>
+        <h2 class="logo">
+            <img src="image/logo_ninja.PNG" alt="logo" class="logo-icon">
+            Masjid Rahmanni Sunnyside</h2>
+        <nav class="navigation">
+            <a href="index.html"style="--i:1;" >Home</a>
+            <a href="project.html"style="--i:2;" >New Masjid project</a>
+            <a href="about.html"style="--i:3;">About Us</a>
+            <a href="contact.html"style="--i:4;">Contact</a>
+        </nav>
+    </header>
+
+        <div class="new">
+  
+  <p>
+    At Masjid Rahmaani Sunnyside, our Madrassa is dedicated to nurturing young Muslims 
+    in the light of the Qur’an and Sunnah, upon the path of Ahlus-Sunnah wal Jama’ah.
+  </p>
+
+  <p>
+    We welcome students from ages <strong>6 to 18</strong>, guiding them step by step 
+    in their Islamic learning. Our focus is on:
+  </p>
+
+  <ul>
+    <li>Correct recitation of the <strong>Qur’an</strong> with Tajweed</li>
+    <li>Memorization of selected Surahs and Duas</li>
+    <li>Teaching <strong>Salah (prayer)</strong> and daily Islamic practices</li>
+    <li>Building good character, manners, and love for Islam</li>
+  </ul>
+
+  <p>
+    Our teachers strive to create a warm and supportive environment where every student 
+    can grow in their knowledge and practice of Deen.
+  </p>
+
+  <p>
+    The goal of our Madrassa is to raise the next generation of Muslims who are confident 
+    in their faith, connected to the Qur’an, and guided by the Sunnah.
+  </p>
+</div>
+        <hr>
+     <div class="new">
+        <p><strong>Masjid Rahmaani Sunnyside</strong><br></p>
+        <p>171 Robert Sobukwe St, Sunnyfair Building, First Floor, Sunnyside, Pretoria 0002<br>
+        Email: info@masjidrahmaani.co.za | Tel: +27 81 284 0232</p>
+    </div>
+    <hr>
+</header>
+
+<!-- About Us Stats Section -->
+<section id="about-us-stats">
+  
+  <p>We are proud of the achievements of our students Alhamdulillah.</p>
+
+  <div class="stats-container">
+    <div class="stat-box">
+      <div class="counter" data-target="250">0</div>
+      <p>Students Enrolled</p>
+    </div>
+    <div class="stat-box">
+      <div class="counter" data-target="120">0</div>
+      <p>Completed Quran</p>
+    </div>
+    <div class="stat-box">
+      <div class="counter" data-target="15">0</div>
+      <p>Teachers</p>
+    </div>
+    <div class="stat-box">
+      <div class="counter" data-target="10">0</div>
+      <p>Years of Service</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  #about-us-stats {
+    text-align: center;
+    padding: 50px 20px;
+    background: #f4f7fc;
+  }
+
+  #about-us-stats h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: #333;
+  }
+
+  #about-us-stats p {
+    margin-bottom: 30px;
+    color: #555;
+  }
+
+  .stats-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+  }
+
+  .stat-box {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    width: 160px;
+    transition: transform 0.3s ease;
+  }
+
+  .stat-box:hover {
+    transform: translateY(-5px);
+  }
+
+  .counter {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #007bff;
+  }
+
+  .stat-box p {
+    margin-top: 10px;
+    font-size: 1rem;
+    color: #444;
+  }
+
+  /* 📱 Mobile styles */
+  @media (max-width: 768px) {
+    #about-us-stats h2 {
+      font-size: 1.5rem;
+    }
+
+    .counter {
+      font-size: 2rem;
+    }
+
+    .stat-box {
+      width: 130px;
+      padding: 15px;
+    }
+
+    .stat-box p {
+      font-size: 0.9rem;
+    }
+  }
+
+  /* 🖥 Large screens */
+  @media (min-width: 1200px) {
+    .counter {
+      font-size: 3rem;
+    }
+
+    .stat-box {
+      width: 180px;
+    }
+  }
+</style>
+
+<script>
+  const counters = document.querySelectorAll('.counter');
+  let started = false;
+
+  const animateCount = (counter, target, duration) => {
+    let start = 0;
+    let startTime = null;
+
+    const step = (timestamp) => {
+      if (!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      counter.innerText = Math.floor(progress * target);
+
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        counter.innerText = target + "+"; // ✅ add plus sign at the end
+      }
+    };
+
+    requestAnimationFrame(step);
+  };
+
+  const startCounting = () => {
+    counters.forEach(counter => {
+      const target = +counter.getAttribute('data-target');
+      animateCount(counter, target, 2000); // 2s smooth animation
+    });
+  };
+
+  // Observer to trigger on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !started) {
+        startCounting();
+        started = true;
+      }
+    });
+  }, { threshold: 0.5 });
+
+  observer.observe(document.querySelector('#about-us-stats'));
+</script>
+
+
+<div class="new">
+    
+    <p style="text-align:center;">
+        These rules are set by Masjid Rahmaani Sunnyside to ensure a safe, respectful, and beneficial learning environment for all our students.
+    </p>
+
+    <h2>Madrassa Rules</h2>
+    <ul >
+        <li><i class="fa-solid fa-clock"></i> <strong>Punctuality:</strong> Classes start at 08:00 sharp. Students arriving late will be sent home.</li>
+        <li><i class="fa-solid fa-mobile-screen-button"></i> <strong>No Cellphones:</strong> If found, they will be returned only to parents.</li>
+        <li><i class="fa-solid fa-heart-crack"></i> <strong>No Illicit Relationships:</strong> Strictly prohibited and will lead to immediate action.</li>
+        <li><i class="fa-solid fa-user"></i> <strong>Dress Code:</strong> Girls must wear a black Abayah and black Hijab. Boys must wear an ironed white Kurta.</li>
+        <li><i class="fa-solid fa-book"></i> <strong>Homework:</strong> 3 verbal warnings before suspension if classwork/homework is not completed.</li>
+        <li><i class="fa-solid fa-ban"></i> <strong>Prohibited Items:</strong> Knives, cigarettes, vapes, nail polish, lip gloss, hair pieces, chains/bracelets for boys, or anything that poses a safety risk or goes against Islamic teachings.</li>
+    </ul>
+
+    <h2>Disciplinary Actions</h2>
+    <ul >
+        <li><i class="fa-solid fa-calendar-week"></i> 1 week suspension</li>
+        <li><i class="fa-solid fa-calendar-days"></i> 2 week suspension</li>
+        <li><i class="fa-solid fa-calendar"></i> 1 month suspension</li>
+        <li><i class="fa-solid fa-calendar-plus"></i> 2–6 month suspension (depending on the case)</li>
+        <li><i class="fa-solid fa-ban"></i> Permanent expulsion</li>
+    </ul>
+</div>
+
+<footer>
+    &copy; 2025 Masjid Rahmaani Sunnyside | <a href="index.html">Back to Home</a>
+</footer>
+
+       </body>
+</html>
